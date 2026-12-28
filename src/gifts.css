@@ -1,0 +1,76 @@
+.gifts h1 + p {margin-top:.65rem}
+.gifts .gift-options {display:flex; gap:clamp(.75rem,2vw,1.2rem); justify-content:center; padding:.35rem 0 .7rem}
+.gifts .gift-options button {position:relative; border-radius:1rem; width:min(26%,84px); aspect-ratio:1; background:var(--pink)}
+.gifts .gift-options img {display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover}
+.gifts .gift-options [aria-pressed=true] {box-shadow:0 0 0 3px #fffdfb,0 0 0 5px var(--wine)}
+.gifts .gift-options svg {
+  position:absolute; bottom:-7px; right:-7px; background:var(--wine); border-radius:50%;
+  box-sizing:content-box; padding:3px; color:white;
+}
+.gifts .gift-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.8rem,1.75vw,1.4rem)}
+.gifts .gift-card {
+  padding:clamp(.8rem,1.45vw,1.15rem); display:flex; flex-direction:column; gap:.75rem;
+  background:white; border:1px solid var(--line); border-radius:1.25rem;
+}
+.gifts .gift-preview {
+  background:linear-gradient(145deg,#fdf2ee,#f4ddd8); border-radius:.8rem;
+  aspect-ratio:4/5; width:100%; display:flex; align-items:center; justify-content:center;
+  padding:6%; font-size:.88rem; color:var(--muted);
+}
+.gifts .gift-preview img {display:block; width:100%; box-shadow:0 5px 12px #49182a24}
+.gifts :is(.gift-print,.gift-calendar) .gift-preview img {width:88%}
+.gifts .gift-print .gift-preview {background:linear-gradient(145deg,#fdf6e7,#f1e3cf)}
+.gifts .gift-calendar .gift-preview {background:linear-gradient(145deg,#f6f2fb,#e9deec)}
+.gifts .gift-actions {display:grid; gap:.5rem; margin-top:auto; padding-top:.5rem}
+.gifts .gift-actions .st-btn {padding-inline:.65rem; font-size:.93rem}
+.gifts .gift-grid {align-items:start}
+.gifts .keychain {
+  display:grid; gap:.65rem; padding-top:1rem; border-top:1px solid var(--line); margin-top:.5rem;
+}
+.gifts .keychain h3 {font-size:1.2rem}
+.gifts .keychain label {display:flex; align-items:center; justify-content:center; gap:.6rem; font-weight:600; font-size:.9rem}
+.gifts .keychain input {width:5rem; padding:.55rem; min-height:44px; text-align:center}
+.gifts .keychain input[aria-invalid=true] {border-color:#921531}
+.gifts .keychain output {font-weight:600}
+.gifts .gift-help {display:grid; gap:.75rem; text-align:left; padding:clamp(1rem,3vw,2rem); background:#fff3ef; border-radius:1.25rem}
+.gifts .gift-help strong {color:var(--ink)}
+@media(max-width:890px) {
+  .studio .st-card:has(.gifts) {max-width:560px}
+  .gifts .gift-grid {grid-template-columns:minmax(0,1fr); gap:1.35rem}
+  .gifts .gift-preview {max-width:340px; align-self:center}
+}
+@page love-poster {
+  size:A4 portrait;
+  margin:0;
+}
+@media print {
+  #root > .public-tabs {display:none}
+  /* Os dois modelos usam a mesma folha A4, mesmo quando apenas uma arte terminou de carregar. */
+  body:has(.gifts :is(.gift-print,.gift-calendar) img),
+  body:has(.gifts :is(.gift-print,.gift-calendar) img) :is(#root,.studio,.st-card,#panel-gifts,.gifts,.gift-grid,.gift-print,.gift-calendar,.gift-preview) {
+    page:love-poster;
+    display:block; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:white;
+    width:auto; height:auto; min-height:0; max-width:none; aspect-ratio:auto;
+  }
+  body:has(.gifts) :is(.st-top,.st-tabs,.st-error,#panel-share,.gifts > :not(.gift-grid),.gift-card > :not(.gift-preview)),
+  #panel-gifts .gifts:not([data-print="calendar"]) .gift-grid > :not(.gift-print),
+  #panel-gifts .gifts[data-print="calendar"] .gift-grid > :not(.gift-calendar) {
+    display:none;
+  }
+  body:has(.gift-print img) .gift-print .gift-preview img {
+    display:block; width:210mm; height:296.8mm; max-width:none; max-height:none;
+    object-fit:contain; box-shadow:none; print-color-adjust:exact;
+  }
+  /* A altura acompanha a largura em milímetros. O espaço livre ao redor recebe as marcas de corte. */
+  body:has(.gifts) #panel-gifts .gifts[data-print="calendar"] .gift-calendar .gift-preview {
+    position:relative; margin:15mm auto 0; width:var(--keychain-width);
+  }
+  body:has(.gifts) .gift-calendar .gift-preview img {
+    position:relative; z-index:1; width:100%; height:auto; box-shadow:none; print-color-adjust:exact;
+  }
+  /* A imagem cobre a parte central das linhas e deixa 5 mm visíveis além de cada canto. */
+  .gifts .gift-calendar .gift-preview::before,
+  .gifts .gift-calendar .gift-preview::after {content:""; position:absolute}
+  .gifts .gift-calendar .gift-preview::before {inset:-5mm 0; border-inline:.15mm solid #333}
+  .gifts .gift-calendar .gift-preview::after {inset:0 -5mm; border-block:.15mm solid #333}
+}
